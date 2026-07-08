@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Pending Doctors - BrainScan AI{% endblock %}
+
+{% block content %}
+<section class="dashboard-section">
+    <div class="container">
+        <div class="dashboard-header">
+            <h2><i class="fas fa-user-clock me-2 text-warning"></i>Pending Doctor Approvals</h2>
+        </div>
+        <div class="card dashboard-card">
+            <div class="card-body p-0">
+                {% if pending_doctors %}
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Username</th>
+                                <th>Email</th>
+                                <th>Specialization</th>
+                                <th>License</th>
+                                <th>Joined</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for doctor in pending_doctors %}
+                            <tr>
+                                <td>{{ doctor.id }}</td>
+                                <td>{{ doctor.get_full_name }}</td>
+                                <td>{{ doctor.username }}</td>
+                                <td>{{ doctor.email }}</td>
+                                <td>{{ doctor.specialization }}</td>
+                                <td>{{ doctor.license_number }}</td>
+                                <td>{{ doctor.created_at|date:"M d, Y" }}</td>
+                                <td>
+                                    <a href="{% url 'approve_doctor' doctor.id %}" class="btn btn-sm btn-success">
+                                        <i class="fas fa-check me-1"></i>Approve
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-5">
+                    <i class="fas fa-check-circle fa-3x text-success mb-3"></i>
+                    <h5>No pending approvals</h5>
+                    <p class="text-muted">All doctors have been approved.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

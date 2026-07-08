@@ -1,0 +1,215 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Ch Sharfdin AI Brain Detection{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center min-vh-100">
+            <div class="col-lg-6">
+                <div class="hero-content">
+                    <span class="badge bg-primary bg-opacity-25 text-primary mb-3 px-3 py-2 rounded-pill">
+                        <i class="fas fa-brain me-2"></i>AI-Powered Technology
+                    </span>
+                    <h1 class="hero-title">
+                        Early Detection<br>
+                        <span class="text-gradient">Saves Lives</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Advanced deep learning algorithms analyze MRI scans with 98% accuracy
+                        to detect brain tumors at the earliest stage possible.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="{% url 'register_choice' %}" class="btn btn-primary btn-lg me-3 px-4">
+                            <i class="fas fa-user-plus me-2"></i>Get Started
+                        </a>
+                        <a href="#features" class="btn btn-outline-light btn-lg px-4">
+                            <i class="fas fa-info-circle me-2"></i>Learn More
+                        </a>
+                    </div>
+
+                    <!-- Stats in Hero -->
+                    <div class="hero-stats mt-5">
+                        <div class="row">
+                            <div class="col-4">
+                                <div class="stat-number" data-count="{{ total_scans }}">{{ total_scans }}</div>
+                                <div class="stat-label">Scans Analyzed</div>
+                            </div>
+                            <div class="col-4">
+                                <div class="stat-number" data-count="{{ total_doctors }}">{{ total_doctors }}</div>
+                                <div class="stat-label">Expert Doctors</div>
+                            </div>
+                            <div class="col-4">
+                                <div class="stat-number" data-count="{{ total_patients }}">{{ total_patients }}</div>
+                                <div class="stat-label">Patients Served</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="brain-visualization">
+                    <i class="fas fa-brain"></i>
+                    <div class="scan-ring"></div>
+                    <div class="scan-ring delay-1"></div>
+                    <div class="scan-ring delay-2"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section id="features" class="features-section">
+    <div class="container">
+        <div class="section-header text-center">
+            <h2 class="section-title">Why Choose <span class="text-gradient">Ch Sharfdin AI</span>?</h2>
+            <p class="section-subtitle">Cutting-edge technology for accurate brain tumor detection</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h4>AI Detection</h4>
+                    <p>Deep learning models trained on thousands of MRI scans for precise tumor identification.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card">
+                    <div class="feature-icon bg-success">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h4>Instant Results</h4>
+                    <p>Get analysis results within seconds, not hours. Fast and efficient diagnosis support.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card">
+                    <div class="feature-icon bg-info">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h4>98% Accuracy</h4>
+                    <p>State-of-the-art convolutional neural networks ensure highly reliable predictions.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h4>Expert Review</h4>
+                    <p>Qualified doctors review and validate AI-generated reports for maximum safety.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card">
+                    <div class="feature-icon bg-success">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <h4>Scan History</h4>
+                    <p>Complete history of all scans with detailed reports accessible anytime, anywhere.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card">
+                    <div class="feature-icon bg-info">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h4>Secure & Private</h4>
+                    <p>Your medical data is encrypted and protected with industry-standard security.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="how-it-works">
+    <div class="container">
+        <div class="section-header text-center">
+            <h2 class="section-title">How It <span class="text-gradient">Works</span></h2>
+            <p class="section-subtitle">Simple 4-step process for brain tumor detection</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-3 col-sm-6">
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <i class="fas fa-upload"></i>
+                    <h5>Upload Scan</h5>
+                    <p>Upload your brain MRI scan image securely</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <i class="fas fa-cogs"></i>
+                    <h4>AI Analysis</h4>
+                    <p>Our deep learning model analyzes the scan</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <i class="fas fa-file-medical-alt"></i>
+                    <h4>Get Results</h4>
+                    <p>Receive detailed detection report instantly</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="step-card">
+                    <div class="step-number">04</div>
+                    <i class="fas fa-stethoscope"></i>
+                    <h4>Doctor Review</h4>
+                    <p>Expert doctors validate the findings</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="container text-center">
+        <h2>Ready to Get Started?</h2>
+        <p class="mb-4">Join thousands of patients and doctors using Ch Sharfdin AI Brain Detection</p>
+        <a href="{% url 'register_choice' %}" class="btn btn-light btn-lg px-5">
+            <i class="fas fa-rocket me-2"></i>Register Now
+        </a>
+    </div>
+</section>
+
+<!-- Animated Counter Script -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const counters = document.querySelectorAll('.stat-number');
+
+    counters.forEach(counter => {
+        const target = parseInt(counter.getAttribute('data-count')) || 0;
+        if (target === 0) {
+            counter.textContent = '0';
+            return;
+        }
+
+        const duration = 2000;
+        const step = target / (duration / 16);
+        let current = 0;
+
+        const updateCounter = () => {
+            current += step;
+            if (current < target) {
+                counter.textContent = Math.floor(current);
+                requestAnimationFrame(updateCounter);
+            } else {
+                counter.textContent = target;
+            }
+        };
+
+        updateCounter();
+    });
+});
+</script>
+{% endblock %}

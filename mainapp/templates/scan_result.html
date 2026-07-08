@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Scan Result #{{ scan.id }} - BrainScan AI{% endblock %}
+
+{% block content %}
+<section class="dashboard-section">
+    <div class="container">
+        <div class="row">
+            <!-- Scan Image -->
+            <div class="col-md-5">
+                <div class="card dashboard-card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-image me-2"></i>MRI Scan</h5>
+                    </div>
+                    <div class="card-body text-center">
+                        <img src="{{ scan.scan_image.url }}" alt="MRI Scan" class="img-fluid rounded" style="max-height: 400px;">
+                        <div class="mt-3">
+                            <p class="text-muted mb-1">Uploaded: {{ scan.scan_date|date:"F d, Y H:i" }}</p>
+                            <p class="text-muted">Processing Time: {{ scan.processing_time }}s</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analysis Result -->
+            <div class="col-md-7">
+                <div class="card dashboard-card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-robot me-2"></i>AI Analysis Result</h5>
+                    </div>
+                    <div class="card-body">
+                        <!-- Result Badge -->
+                        <div class="text-center mb-4">
+                            {% if scan.result == 'positive' %}
+                                <div class="p-4 rounded-4" style="background: linear-gradient(135deg, #dc354520, #f8d7da); color: #dc3545;">
+                                    <i class="fas fa-exclamation-triangle fa-3x mb-3"></i>
+                                    <h2>{{ scan.get_result_display }}</h2>
+                                </div>
+                            {% else %}
+                                <div class="p-4 rounded-4" style="background: linear-gradient(135deg, #28a74520, #d4edda); color: #28a745;">
+                                    <i class="fas fa-check-circle fa-3x mb-3"></i>
+                                    <h2>{{ scan.get_result_display }}</h2>
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Details -->
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="p-3 rounded-3" style="background: #f8f9fa;">
+                                    <label class="text-muted small">Tumor Type</label>
+                                    <p class="fw-bold mb-0">{{ scan.get_tumor_type_display }}</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="p-3 rounded-3" style="background: #f8f9fa;">
+                                    <label class="text-muted small">Confidence Score</label>
+                                    <p class="fw-bold mb-0">{{ scan.get_confidence_display }}</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="p-3 rounded-3" style="background: #f8f9fa;">
+                                    <label class="text-muted small">Severity Level</label>
+                                    <p class="mb-0">
+                                        {% if scan.severity == 'critical' %}
+                                            <span class="badge bg-danger">Critical</span>
+                                        {% elif scan.severity == 'high' %}
+                                            <span class="badge bg-warning">High</span>
+                                        {% elif scan.severity == 'medium' %}
+                                            <span class="badge bg-info">Medium</span>
+                                        {% elif scan.severity == 'low' %}
+                                            <span class="badge bg-success">Low</span>
+                                        {% else %}
+                                            <span class="badge bg-secondary">None</span>
+                                        {% endif %}
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="p-3 rounded-3" style="background: #f8f9fa;">
+                                    <label class="text-muted small">AI Model</label>
+                                    <p class="fw-bold mb-0">{{ scan.model_used }}</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Doctor Review -->
+                        {% if scan.reviewed_by %}
+                        <div class="alert alert-info mt-4">
+                            <h6><i class="fas fa-user-md me-2"></i>Doctor's Review</h6>
+                            <p class="mb-1"><strong>Reviewed by:</strong> Dr. {{ scan.reviewed_by.get_full_name }}</p>
+                            <p class="mb-1"><strong>Date:</strong> {{ scan.reviewed_at|date:"F d, Y" }}</p>
+                            {% if scan.doctor_diagnosis %}
+                                <p class="mb-0"><strong>Diagnosis:</strong> {{ scan.doctor_diagnosis }}</p>
+                            {% endif %}
+                        </div>
+                        {% else %}
+                        <div class="alert alert-warning mt-4">
+                            <i class="fas fa-clock me-2"></i>Pending doctor review. A specialist will review this scan soon.
+                        </div>
+                        {% endif %}
+
+                        <!-- Medical Report -->
+                        {% if report %}
+                        <div class="mt-4">
+                            <a href="#" class="btn btn-primary" onclick="window.print()">
+                                <i class="fas fa-print me-2"></i>Print Report
+                            </a>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

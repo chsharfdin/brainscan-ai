@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Patient Dashboard - BrainScan AI{% endblock %}
+
+{% block content %}
+<section class="dashboard-section">
+    <div class="container">
+        <!-- Welcome Header -->
+        <div class="dashboard-header">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h2><i class="fas fa-user-injured me-2 text-primary"></i>Patient Dashboard</h2>
+                    <p class="text-muted">Welcome back, {{ user.first_name|default:user.username }}! Here's your health overview.</p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <a href="{% url 'upload_scan' %}" class="btn btn-primary">
+                        <i class="fas fa-upload me-2"></i>Upload New Scan
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="row g-4 mb-4">
+            <div class="col-md-3">
+                <div class="stat-card primary">
+                    <div class="stat-icon"><i class="fas fa-x-ray"></i></div>
+                    <div class="stat-info">
+                        <h4>{{ total_scans }}</h4>
+                        <p>Total Scans</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card success">
+                    <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                    <div class="stat-info">
+                        <h4>{{ negative_scans }}</h4>
+                        <p>Clear Results</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card warning">
+                    <div class="stat-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                    <div class="stat-info">
+                        <h4>{{ positive_scans }}</h4>
+                        <p>Detected</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card info">
+                    <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                    <div class="stat-info">
+                        <h4>{{ recent_scans|length }}</h4>
+                        <p>Recent</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Scans -->
+        <div class="card dashboard-card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5><i class="fas fa-history me-2"></i>Recent Scans</h5>
+                <a href="{% url 'scan_history' %}" class="btn btn-sm btn-outline-primary">View All</a>
+            </div>
+            <div class="card-body p-0">
+                {% if recent_scans %}
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th>Scan ID</th>
+                                <th>Date</th>
+                                <th>Result</th>
+                                <th>Type</th>
+                                <th>Confidence</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for scan in recent_scans %}
+                            <tr>
+                                <td>#{{ scan.id }}</td>
+                                <td>{{ scan.scan_date|date:"M d, Y" }}</td>
+                                <td>
+                                    {% if scan.result == 'positive' %}
+                                        <span class="badge bg-danger">{{ scan.get_result_display }}</span>
+                                    {% elif scan.result == 'negative' %}
+                                        <span class="badge bg-success">{{ scan.get_result_display }}</span>
+                                    {% else %}
+                                        <span class="badge bg-warning">{{ scan.get_result_display }}</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ scan.get_tumor_type_display }}</td>
+                                <td>{{ scan.get_confidence_display }}</td>
+                                <td>
+                                    {% if scan.reviewed_by %}
+                                        <span class="badge bg-info">Reviewed</span>
+                                    {% else %}
+                                        <span class="badge bg-secondary">Pending Review</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <a href="{% url 'scan_result' scan.id %}" class="btn btn-sm btn-primary">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-5">
+                    <i class="fas fa-x-ray fa-3x text-muted mb-3"></i>
+                    <h5>No scans yet</h5>
+                    <p class="text-muted">Upload your first MRI scan to get started.</p>
+                    <a href="{% url 'upload_scan' %}" class="btn btn-primary">Upload Scan</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

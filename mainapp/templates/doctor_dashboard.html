@@ -1,0 +1,127 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Doctor Dashboard - BrainScan AI{% endblock %}
+
+{% block content %}
+<section class="dashboard-section">
+    <div class="container">
+        <!-- Welcome Header -->
+        <div class="dashboard-header">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h2><i class="fas fa-user-md me-2 text-success"></i>Doctor Dashboard</h2>
+                    <p class="text-muted">Welcome, Dr. {{ user.first_name|default:user.username }}! Here's your overview.</p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <a href="{% url 'all_scans' %}" class="btn btn-success">
+                        <i class="fas fa-x-ray me-2"></i>Review Scans
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="row g-4 mb-4">
+            <div class="col-md-3">
+                <div class="stat-card primary">
+                    <div class="stat-icon"><i class="fas fa-x-ray"></i></div>
+                    <div class="stat-info">
+                        <h4>{{ total_scans }}</h4>
+                        <p>Total Scans</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card warning">
+                    <div class="stat-icon"><i class="fas fa-hourglass-half"></i></div>
+                    <div class="stat-info">
+                        <h4>{{ pending_reviews }}</h4>
+                        <p>Pending Review</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card success">
+                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                    <div class="stat-info">
+                        <h4>{{ total_patients }}</h4>
+                        <p>Patients</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card info">
+                    <div class="stat-icon"><i class="fas fa-check-double"></i></div>
+                    <div class="stat-info">
+                        <h4>{{ user.reviewed_scans.count }}</h4>
+                        <p>Your Reviews</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Scans Table -->
+        <div class="card dashboard-card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5><i class="fas fa-list me-2"></i>Recent Scans Requiring Review</h5>
+                <a href="{% url 'all_scans' %}" class="btn btn-sm btn-outline-success">View All</a>
+            </div>
+            <div class="card-body p-0">
+                {% if recent_scans %}
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Patient</th>
+                                <th>Date</th>
+                                <th>AI Result</th>
+                                <th>Confidence</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for scan in recent_scans %}
+                            <tr>
+                                <td>#{{ scan.id }}</td>
+                                <td>{{ scan.patient.get_full_name|default:scan.patient.username }}</td>
+                                <td>{{ scan.scan_date|date:"M d, Y" }}</td>
+                                <td>
+                                    {% if scan.result == 'positive' %}
+                                        <span class="badge bg-danger">{{ scan.get_result_display }}</span>
+                                    {% else %}
+                                        <span class="badge bg-success">{{ scan.get_result_display }}</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ scan.get_confidence_display }}</td>
+                                <td>
+                                    {% if scan.reviewed_by %}
+                                        <span class="badge bg-info">Reviewed by Dr. {{ scan.reviewed_by.first_name }}</span>
+                                    {% else %}
+                                        <span class="badge bg-warning">Needs Review</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <a href="{% url 'scan_detail' scan.id %}" class="btn btn-sm btn-success">
+                                        <i class="fas fa-stethoscope"></i> Review
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-5">
+                    <i class="fas fa-check-circle fa-3x text-success mb-3"></i>
+                    <h5>All caught up!</h5>
+                    <p class="text-muted">No scans pending review.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

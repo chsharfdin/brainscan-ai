@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Register - BrainScan AI{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="text-center mb-5">
+                    <h2 class="section-title">Choose Your <span class="text-gradient">Account Type</span></h2>
+                    <p class="text-muted">Select how you want to use BrainScan AI</p>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="role-card" onclick="window.location.href='{% url 'register_patient' %}'">
+                            <div class="role-icon patient">
+                                <i class="fas fa-user-injured"></i>
+                            </div>
+                            <h4>I'm a Patient</h4>
+                            <p>Upload MRI scans, view results, and track your health history.</p>
+                            <ul class="role-features">
+                                <li><i class="fas fa-check text-success me-2"></i>Upload MRI scans</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Get AI analysis</li>
+                                <li><i class="fas fa-check text-success me-2"></i>View scan history</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Doctor consultations</li>
+                            </ul>
+                            <button class="btn btn-primary w-100">
+                                Register as Patient <i class="fas fa-arrow-right ms-2"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="role-card" onclick="window.location.href='{% url 'register_doctor' %}'">
+                            <div class="role-icon doctor">
+                                <i class="fas fa-user-md"></i>
+                            </div>
+                            <h4>I'm a Doctor</h4>
+                            <p>Review AI results, add professional diagnosis, manage patients.</p>
+                            <ul class="role-features">
+                                <li><i class="fas fa-check text-success me-2"></i>Review all scans</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Add diagnosis notes</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Generate reports</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Patient management</li>
+                            </ul>
+                            <button class="btn btn-success w-100">
+                                Register as Doctor <i class="fas fa-arrow-right ms-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <p>Already have an account? <a href="{% url 'login' %}">Login here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

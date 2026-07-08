@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Profile - BrainScan AI{% endblock %}
+
+{% block content %}
+<section class="dashboard-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card profile-card">
+                    <div class="profile-cover"></div>
+                    <div class="profile-avatar">
+                        {% if user.profile_picture %}
+                            <img src="{{ user.profile_picture.url }}" alt="Profile">
+                        {% else %}
+                            <div class="avatar-placeholder">{{ user.first_name|first|default:user.username|first|upper }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="card-body text-center pt-5">
+                        <h3>{{ user.get_full_name|default:user.username }}</h3>
+                        <span class="badge bg-primary">{{ user.get_role_display }}</span>
+                        {% if user.is_doctor %}
+                            {% if user.is_approved %}
+                                <span class="badge bg-success">Approved</span>
+                            {% else %}
+                                <span class="badge bg-warning">Pending Approval</span>
+                            {% endif %}
+                        {% endif %}
+
+                        <div class="profile-details mt-4">
+                            <div class="row text-start">
+                                <div class="col-md-6 mb-3">
+                                    <label class="text-muted small">Username</label>
+                                    <p class="mb-0 fw-bold">{{ user.username }}</p>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="text-muted small">Email</label>
+                                    <p class="mb-0 fw-bold">{{ user.email }}</p>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="text-muted small">Phone</label>
+                                    <p class="mb-0 fw-bold">{{ user.phone|default:"Not set" }}</p>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="text-muted small">Date of Birth</label>
+                                    <p class="mb-0 fw-bold">{{ user.date_of_birth|default:"Not set" }}</p>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="text-muted small">Gender</label>
+                                    <p class="mb-0 fw-bold">{{ user.get_gender_display|default:"Not set" }}</p>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="text-muted small">Address</label>
+                                    <p class="mb-0 fw-bold">{{ user.address|default:"Not set" }}</p>
+                                </div>
+
+                                {% if user.is_patient %}
+                                <div class="col-md-6 mb-3">
+                                    <label class="text-muted small">Blood Group</label>
+                                    <p class="mb-0 fw-bold">{{ user.blood_group|default:"Not set" }}</p>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="text-muted small">Emergency Contact</label>
+                                    <p class="mb-0 fw-bold">{{ user.emergency_contact|default:"Not set" }}</p>
+                                </div>
+                                {% endif %}
+
+                                {% if user.is_doctor %}
+                                <div class="col-md-6 mb-3">
+                                    <label class="text-muted small">Specialization</label>
+                                    <p class="mb-0 fw-bold">{{ user.specialization|default:"Not set" }}</p>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="text-muted small">License Number</label>
+                                    <p class="mb-0 fw-bold">{{ user.license_number|default:"Not set" }}</p>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="text-muted small">Hospital</label>
+                                    <p class="mb-0 fw-bold">{{ user.hospital_name|default:"Not set" }}</p>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="text-muted small">Experience</label>
+                                    <p class="mb-0 fw-bold">{{ user.years_of_experience|default:"Not set" }} years</p>
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="mt-4">
+                            <a href="{% url 'profile_update' %}" class="btn btn-primary">
+                                <i class="fas fa-edit me-2"></i>Edit Profile
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
